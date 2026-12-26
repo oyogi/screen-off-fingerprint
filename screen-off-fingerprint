@@ -79,6 +79,9 @@ class Unlocker:
             if error.message != self.last_error:
                 print(error.message)
             self.last_error = error.message
+            # only a refused claim rules out ownership. VerifyStart can report the same error
+            if not self.signal and Gio.DBusError.get_remote_error(error) == FPRINT + ".Error.AlreadyInUse":
+                self.reader = None
             self.stop()
             if "NoEnrolledPrints" not in error.message:
                 self.update_later()
