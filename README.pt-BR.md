@@ -48,7 +48,11 @@ leitor quando quiser voltar.
   desbloqueie do jeito de sempre.
 - Se o notebook suspendeu, acorde-o primeiro. Se o dedo já estiver no leitor, levante e
   encoste de novo.
-- A senha continua funcionando. O primeiro login depois de ligar o notebook não muda.
+- **Não apareceu o ícone da digital?** Depois de bloquear a tela ou acordar o notebook,
+  encoste o dedo mesmo assim. Enquanto este programa usa o leitor, o GNOME pode esconder
+  o ícone na tela de senha.
+- **Acabou de ligar o notebook?** No GNOME 51, digite a senha para iniciar a sessão.
+  O programa só começa depois que você entra. A senha também funciona para desbloquear.
 
 ## Atualizar
 
@@ -67,8 +71,6 @@ Confira `systemctl --user status screen-off-fingerprint` e tente remover de novo
 
 - Ele é uma comodidade. Muitos leitores enxergam só uma parte pequena do dedo e podem ser
   enganados por um dedo falso.
-- A tela de senha do GNOME não avisa mais que você pode usar o dedo, mas ele funciona ali
-  também.
 - O leitor fica ligado enquanto a tela está bloqueada. No notebook do teste, isso usa menos
   de 1% de um núcleo do processador.
 - O teste foi feito com o GNOME 51 e o Fedora 45 num Samsung Galaxy Book3 360 (NP730QFG).
