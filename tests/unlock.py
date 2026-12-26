@@ -141,6 +141,7 @@ class Fprintd(Service):
         self.owner = None
         self.waiting = False
         self.claims = 0
+        self.calls = []
         self.errors = {}
         self.result_on_claim = None
         self.result_on_start = None
@@ -149,6 +150,7 @@ class Fprintd(Service):
         self.own("net.reactivated.Fprint")
 
     def on_call(self, _connection, sender, _path, _interface, method, args, invocation):
+        self.calls.append(method)
         self.claims += method == "Claim" and not self.owner
         error = self.errors.get(method)
         if not error and method == "Claim" and self.owner:
@@ -410,6 +412,25 @@ def a_busy_reader_is_tried_again(s):
     ok = until(lambda: s.fprintd.claims >= 2)
     s.fprintd.errors.clear()
     return ok and s.waits()
+
+
+@case()
+def a_reader_held_by_another_program_is_left_alone(s):
+    s.fprintd.owner = "another program"
+    s.logind.set(LockedHint=True)
+    ok = until(lambda: "Claim" in s.fprintd.calls)
+    s.fprintd.owner = None
+    ok = ok and s.waits() and s.locked() and not s.logind.unlocks
+    return ok and "VerifyStop" not in s.fprintd.calls and "Release" not in s.fprintd.calls
+
+
+@case()
+def a_busy_verification_still_releases_our_claim(s):
+    s.fprintd.errors["VerifyStart"] = "AlreadyInUse"
+    s.logind.set(LockedHint=True)
+    ok = until(lambda: "Release" in s.fprintd.calls and not s.fprintd.owner)
+    s.fprintd.errors.clear()
+    return ok and s.waits() and s.locked() and not s.logind.unlocks
 
 
 @case()

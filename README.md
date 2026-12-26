@@ -48,7 +48,11 @@ when you want to come back.
   unlock the usual way.
 - If the laptop went to sleep, wake it up first. If your finger is already on the reader,
   lift it and touch again.
-- Your password still works. The first login after you turn the laptop on does not change.
+- **No fingerprint icon?** After locking the screen or waking the laptop, touch the
+  reader anyway. While this program uses the reader, GNOME may hide the icon on the
+  password screen.
+- **Just turned the laptop on?** On GNOME 51, type your password to log in. The program
+  starts once you log in. You can still use your password to unlock the screen too.
 
 ## Update
 
@@ -67,8 +71,6 @@ Check `systemctl --user status screen-off-fingerprint` and retry the removal.
 
 - It is made for convenience. Many readers see only a small part of your finger, and a fake
   one can fool them.
-- GNOME's password screen no longer says that you can use your finger, but it works there
-  too.
 - The reader stays on while the screen is locked. On the laptop where it was tested, that
   takes less than 1% of one processor core.
 - It was tested with GNOME 51 and Fedora 45 on a Samsung Galaxy Book3 360 (NP730QFG).
