@@ -4,10 +4,10 @@
 
 **Unlock GNOME with your finger, even with the screen off.**
 
-![GNOME 51](https://img.shields.io/badge/GNOME-51-4a86cf?logo=gnome&logoColor=white)
-[![Release](https://img.shields.io/github/v/release/oyogi/screen-off-fingerprint?color=1a5fb4)](https://github.com/oyogi/screen-off-fingerprint/releases/latest)
-[![CI](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml)
-[![License MIT](https://img.shields.io/badge/license-MIT-1a5fb4)](LICENSE)
+<a href="https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml"><img src="https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" align="middle"></a>
+`GNOME 51`
+[`Latest release`](https://github.com/oyogi/screen-off-fingerprint/releases/latest)
+[`MIT`](LICENSE)
 
 [Requirements](#before-you-install) · [Install](#install) · [Remove](#remove) · [Português](README.pt-BR.md)
 
@@ -24,11 +24,18 @@ It runs as a [systemd user service](screen-off-fingerprint.service) without a GN
 Add your finger in **Settings → System → Users → Fingerprint Authentication**, if you have
 not yet.
 
-If that option does not show up, Linux does not
-[support your reader](https://fprint.freedesktop.org/supported-devices.html) yet. For the
-Samsung Galaxy Book2 360 and Book3 360,
-[this driver](https://github.com/oyogi/galaxy-book-fingerprint-fedora) solves that on
-Fedora.
+If this option is missing, check that your system has `fprintd` and PyGObject
+(`python3-gobject-base` on Fedora, `python3-gi` on Ubuntu or `python-gobject` on Arch).
+To see whether the service detects your reader and which fingers are enrolled,
+run this as your regular user.
+
+```sh
+fprintd-list "$(id -un)"
+```
+
+If the service cannot find your reader, check the [supported devices](https://fprint.freedesktop.org/supported-devices.html).
+For a Galaxy Book2 360 or Book3 360 with reader `2df0:0003`, see the
+[Fedora driver guide](https://github.com/oyogi/galaxy-book-fingerprint-fedora).
 
 ## Install
 

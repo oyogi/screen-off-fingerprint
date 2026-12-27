@@ -4,10 +4,10 @@
 
 **Desbloqueie o GNOME com o dedo, mesmo com a tela apagada.**
 
-![GNOME 51](https://img.shields.io/badge/GNOME-51-4a86cf?logo=gnome&logoColor=white)
-[![Versão](https://img.shields.io/github/v/release/oyogi/screen-off-fingerprint?color=1a5fb4&label=vers%C3%A3o)](https://github.com/oyogi/screen-off-fingerprint/releases/latest)
-[![CI](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1a5fb4)](LICENSE)
+<a href="https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml"><img src="https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" align="middle"></a>
+`GNOME 51`
+[`Última versão`](https://github.com/oyogi/screen-off-fingerprint/releases/latest)
+[`MIT`](LICENSE)
 
 [Requisitos](#antes-de-instalar) · [Instalar](#instalar) · [Remover](#remover) · [English](README.md)
 
@@ -24,11 +24,18 @@ O programa roda como um [serviço do systemd](screen-off-fingerprint.service) na
 Cadastre seu dedo em **Configurações → Sistema → Usuários → Autenticação por impressão
 digital**, se ainda não fez isso.
 
-Se essa opção não aparecer, o Linux ainda não
-[reconhece o seu leitor](https://fprint.freedesktop.org/supported-devices.html). Para o
-Samsung Galaxy Book2 360 e o Book3 360,
-[este driver](https://github.com/oyogi/galaxy-book-fingerprint-fedora/blob/main/README.pt-BR.md)
-resolve isso no Fedora.
+Se essa opção não aparecer, confira se o sistema tem `fprintd` e PyGObject
+(`python3-gobject-base` no Fedora, `python3-gi` no Ubuntu ou `python-gobject` no Arch).
+Para ver se o serviço encontra o leitor e quais dedos já estão cadastrados, rode
+como seu usuário normal.
+
+```sh
+fprintd-list "$(id -un)"
+```
+
+Se o serviço não encontrar o leitor, confira a [lista de dispositivos compatíveis](https://fprint.freedesktop.org/supported-devices.html).
+No Galaxy Book2 360 ou Book3 360 com leitor `2df0:0003`, consulte o
+[guia do driver para Fedora](https://github.com/oyogi/galaxy-book-fingerprint-fedora/blob/main/README.pt-BR.md).
 
 ## Instalar
 
