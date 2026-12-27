@@ -6,10 +6,10 @@
 
 ![GNOME 51](https://img.shields.io/badge/GNOME-51-4a86cf?logo=gnome&logoColor=white)
 [![Versão](https://img.shields.io/github/v/release/oyogi/screen-off-fingerprint?color=1a5fb4&label=vers%C3%A3o)](https://github.com/oyogi/screen-off-fingerprint/releases/latest)
-[![CI](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg)](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml)
+[![CI](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1a5fb4)](LICENSE)
 
-[English](README.md)
+[Requisitos](#antes-de-instalar) · [Instalar](#instalar) · [Remover](#remover) · [English](README.md)
 
 </div>
 
@@ -17,7 +17,7 @@ Com a tela bloqueada, o GNOME, a área de trabalho do Ubuntu e do Fedora Worksta
 liga o leitor de digital depois que você aperta uma tecla ou clica. Este pequeno programa
 liga o leitor na hora, então é só encostar o dedo, mesmo com a tela apagada.
 
-Ele não é uma extensão e não precisa da senha de administrador.
+O programa roda como um [serviço do systemd](screen-off-fingerprint.service) na sua sessão, sem extensão do GNOME ou senha de administrador.
 
 ## Antes de instalar
 
@@ -54,6 +54,18 @@ leitor quando quiser voltar.
 - **Acabou de ligar o notebook?** No GNOME 51, digite a senha para iniciar a sessão.
   O programa só começa depois que você entra. A senha também funciona para desbloquear.
 
+## Conferir o serviço
+
+Se o leitor não reagir, entre com a senha e rode o comando abaixo na sua sessão.
+
+```sh
+systemctl --user status screen-off-fingerprint
+```
+
+Com o serviço ativo (`active (running)`), confira se a digital já funciona
+na tela de bloqueio acesa. O serviço usa o mesmo leitor do GNOME. Se outro
+programa estiver usando o leitor, feche-o e bloqueie a tela de novo.
+
 ## Atualizar
 
 Rode de novo o comando de instalação.
@@ -64,8 +76,9 @@ Rode de novo o comando de instalação.
 curl -fsSL https://github.com/oyogi/screen-off-fingerprint/releases/latest/download/install.sh | bash -s remove
 ```
 
-Se o instalador não conseguir parar ou desativar o serviço, ele mantém os arquivos.
-Confira `systemctl --user status screen-off-fingerprint` e tente remover de novo.
+Após a remoção, `systemctl --user is-active screen-off-fingerprint` deve
+deixar de mostrar `active`. Se o serviço ainda estiver rodando, encerre a sessão
+e entre novamente.
 
 ## Bom saber
 

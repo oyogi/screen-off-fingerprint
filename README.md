@@ -6,10 +6,10 @@
 
 ![GNOME 51](https://img.shields.io/badge/GNOME-51-4a86cf?logo=gnome&logoColor=white)
 [![Release](https://img.shields.io/github/v/release/oyogi/screen-off-fingerprint?color=1a5fb4)](https://github.com/oyogi/screen-off-fingerprint/releases/latest)
-[![CI](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg)](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml)
+[![CI](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oyogi/screen-off-fingerprint/actions/workflows/ci.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-1a5fb4)](LICENSE)
 
-[Português](README.pt-BR.md)
+[Requirements](#before-you-install) · [Install](#install) · [Remove](#remove) · [Português](README.pt-BR.md)
 
 </div>
 
@@ -17,7 +17,7 @@ When the screen is locked, GNOME, the desktop of Ubuntu and Fedora Workstation, 
 the fingerprint reader on after you press a key or click. This small program turns it on
 right away, so you just touch the reader, even if the screen is off.
 
-It is not an extension, and it does not need the administrator password.
+It runs as a [systemd user service](screen-off-fingerprint.service) without a GNOME extension or administrator rights.
 
 ## Before you install
 
@@ -54,6 +54,18 @@ when you want to come back.
 - **Just turned the laptop on?** On GNOME 51, type your password to log in. The program
   starts once you log in. You can still use your password to unlock the screen too.
 
+## Check the service
+
+If the reader does not respond, sign in with your password and run this in your session.
+
+```sh
+systemctl --user status screen-off-fingerprint
+```
+
+If the service is `active (running)`, check that you can unlock with the screen on.
+The service shares GNOME’s reader. If another app is using it, close the app and
+lock the screen again.
+
 ## Update
 
 Run the install command again.
@@ -64,8 +76,8 @@ Run the install command again.
 curl -fsSL https://github.com/oyogi/screen-off-fingerprint/releases/latest/download/install.sh | bash -s remove
 ```
 
-If the service cannot be stopped or disabled, the installer keeps the files.
-Check `systemctl --user status screen-off-fingerprint` and retry the removal.
+After removal, `systemctl --user is-active screen-off-fingerprint` should
+no longer print `active`. If the service is still running, log out and back in.
 
 ## Good to know
 
